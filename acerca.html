@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="La historia de La Santiago: una familia salteña que desde 1995 lleva los sabores del norte argentino a la ciudad.">
+    <meta name="theme-color" content="#15100d">
+    <title>Acerca de - La Santiago</title>
+    <link rel="icon" type="image/png" sizes="48x48" href="Imagenes/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="js/hero3d.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <a class="quick-order" href="tel:+541112345678" aria-label="Llamar para hacer un pedido">☎ Pedir ahora</a>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html" aria-label="Ir a la página principal — La Santiago">
+                    <span class="logo-emblem" aria-hidden="true">
+                        <span class="logo-emblem-crop">
+                            <img src="Imagenes/logo-cabecera.png" alt="" width="192" height="192">
+                        </span>
+                    </span>
+                    <span class="logo-wordmark">
+                        <span class="logo-name">La Santiago</span>
+                        <span class="logo-tagline">Sabores del Norte Argentino</span>
+                    </span>
+                </a>
+            </div>
+            <button class="mobile-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="main-nav" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="acerca.html" class="active" aria-current="page">Acerca de</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Acerca de (3D) -->
+    <section class="hero hero-page hero-acerca">
+        <div class="hero-bg" data-parallax="0.3" aria-hidden="true"></div>
+        <canvas class="hero-canvas" data-scene="embers" data-bg="Imagenes/hero-acerca.jpg" data-depth="Imagenes/hero-acerca-depth.png" data-mood="page" aria-hidden="true"></canvas>
+        <div class="hero-content">
+            <span class="hero-eyebrow">Familia Rodríguez · Salta</span>
+            <h1 data-split>Nuestra <span class="text-shimmer">Historia</span></h1>
+            <p class="hero-anim" style="--delay: 0.8s">Conoce la tradición y pasión que hay detrás de cada plato que servimos.</p>
+        </div>
+    </section>
+
+    <main id="contenido">
+        <!-- Sección Acerca de -->
+        <section class="acerca">
+            <div class="container">
+                <div class="acerca-content">
+                    <div class="acerca-texto" data-reveal="left">
+                        <span class="section-kicker">Desde 1995</span>
+                        <h2>Una cocina con raíces norteñas</h2>
+                        <p>La Santiago nació en 1995 con el objetivo de llevar los auténticos sabores del norte argentino a la ciudad. Fundada por la familia Rodríguez, originaria de Salta, nuestro restaurante combina las recetas tradicionales heredadas por generaciones con la pasión por la buena comida.</p>
+                        <p>Con el tiempo, hemos ampliado nuestro menú para incluir también pizzas al molde y milanesas, siempre manteniendo la calidad y el sabor que nos caracteriza.</p>
+                        <p>Hoy, después de más de 30 años, seguimos comprometidos con ofrecer una experiencia gastronómica única, donde cada plato cuenta una historia y cada sabor evoca la esencia de nuestra tierra.</p>
+
+                        <h3>Nuestra Filosofía</h3>
+                        <p>Creemos en la importancia de los ingredientes frescos y de calidad. Trabajamos con productores locales siempre que es posible y mantenemos las recetas tradicionales que han pasado de generación en generación.</p>
+
+                        <h3>Compromiso con la Calidad</h3>
+                        <p>Cada plato que sale de nuestra cocina está preparado con el mismo cuidado y atención al detalle que nos ha caracterizado desde el primer día. La satisfacción de nuestros clientes es nuestra mayor recompensa.</p>
+
+                        <a href="productos.html" class="btn">Conoce Nuestro Menú <span class="btn-arrow" aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="acerca-visual" data-reveal="right">
+                        <div class="acerca-img tilt-card" data-tilt="8">
+                            <span class="glare" aria-hidden="true"></span>
+                            <div class="media">
+                                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Interior del restaurante La Santiago" loading="lazy" decoding="async" data-fade>
+                            </div>
+                            <div class="year-badge" aria-label="Fundado en 1995">
+                                <div><span>Desde</span><strong>1995</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estadísticas -->
+        <section class="stats" data-spotlight aria-label="La Santiago en números">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat" data-reveal="zoom" style="--d: 0s">
+                        <span class="stat-number" data-count="1995">1995</span>
+                        <span class="stat-label">año de fundación</span>
+                    </div>
+                    <div class="stat" data-reveal="zoom" style="--d: 0.1s">
+                        <span class="stat-number" data-count="3">3</span>
+                        <span class="stat-label">generaciones en la cocina</span>
+                    </div>
+                    <div class="stat" data-reveal="zoom" style="--d: 0.2s">
+                        <span class="stat-number" data-count="14">14</span>
+                        <span class="stat-label">platos de la casa</span>
+                    </div>
+                    <div class="stat" data-reveal="zoom" style="--d: 0.3s">
+                        <span class="stat-number" data-count="100" data-suffix="%">100%</span>
+                        <span class="stat-label">ingredientes frescos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Equipo -->
+        <section class="equipo">
+            <div class="container">
+                <div class="section-title" data-reveal="up">
+                    <span class="section-kicker">Las manos detrás de cada plato</span>
+                    <h2>Nuestro Equipo</h2>
+                </div>
+                <div class="equipo-grid">
+                    <div class="reveal-wrap" data-reveal="flip" style="--d: 0.00s">
+                        <article class="miembro-equipo tilt-card" data-tilt="10">
+                            <span class="glare" aria-hidden="true"></span>
+                            <div class="miembro-img media">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;crop=faces&amp;w=800&amp;h=900&amp;q=85" alt="Retrato de Carlos Rodríguez" loading="lazy" decoding="async" data-fade>
+                            </div>
+                            <div class="miembro-info pop">
+                                <h3>Carlos Rodríguez</h3>
+                                <p class="miembro-cargo">Fundador y Chef Ejecutivo</p>
+                                <p>Con más de 30 años de experiencia en la cocina tradicional norteña.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="reveal-wrap" data-reveal="flip" style="--d: 0.15s">
+                        <article class="miembro-equipo tilt-card" data-tilt="10">
+                            <span class="glare" aria-hidden="true"></span>
+                            <div class="miembro-img media">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;crop=faces&amp;w=800&amp;h=900&amp;q=85" alt="Retrato de María González" loading="lazy" decoding="async" data-fade>
+                            </div>
+                            <div class="miembro-info pop">
+                                <h3>María González</h3>
+                                <p class="miembro-cargo">Chef de Cocina Regional</p>
+                                <p>Especialista en recetas tradicionales del norte argentino.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="reveal-wrap" data-reveal="flip" style="--d: 0.30s">
+                        <article class="miembro-equipo tilt-card" data-tilt="10">
+                            <span class="glare" aria-hidden="true"></span>
+                            <div class="miembro-img media">
+                                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&amp;fit=crop&amp;crop=faces&amp;w=800&amp;h=900&amp;q=85" alt="Retrato de Ana Rodríguez" loading="lazy" decoding="async" data-fade>
+                            </div>
+                            <div class="miembro-info pop">
+                                <h3>Ana Rodríguez</h3>
+                                <p class="miembro-cargo">Gerente</p>
+                                <p>Hija de Carlos, continúa con el legado familiar de excelencia.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col" data-reveal="up" style="--d: 0.00s">
+                    <h3>La Santiago</h3>
+                    <p>Sabores auténticos del norte argentino en el corazón de la ciudad.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook (próximamente)">
+                            <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24">
+                                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 5 3.66 9.13 8.44 9.88v-6.99h-2.54v-2.89h2.54V9.41c0-2.51 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 17 22 12z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram (próximamente)">
+                            <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24">
+                                <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 2c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3h10zm-5 3.5c-2.48 0-4.5 2.02-4.5 4.5s2.02 4.5 4.5 4.5 4.5-2.02 4.5-4.5S13.48 7.5 11 7.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5S9.62 9.5 11 9.5s2.5 1.12 2.5 2.5S12.38 14.5 11 14.5zm4.5-7.75c-.83 0-1.5.67-1.5 1.5S14.67 9.75 15.5 9.75 17 9.08 17 8.25 16.33 6.75 15.5 6.75z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="WhatsApp (próximamente)">
+                            <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24">
+                                <path d="M16.472 11.37c-.297-.149-1.758-.867-2.03-.967-.273-.099-.472-.148-.672.149-.198.297-.768.967-.942 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.372-.025-.52-.075-.148-.672-1.611-.92-2.207-.242-.579-.487-.5-.672-.51-.173-.007-.372-.009-.571-.009s-.52.074-.79.372c-.27.297-1.033 1.006-1.033 2.449s1.057 2.839 1.205 3.037c.149.198 2.087 3.2 5.055 4.487.707.305 1.257.487 1.687.623.71.227 1.357.195 1.868.118.571-.085 1.758-.719 2.006-1.414.248-.695.248-1.29.173-1.414-.075-.124-.273-.198-.57-.347z"/>
+                                <path d="M20.52 3.48C18.4 1.36 15.65 0 12.72 0 5.72 0 0 5.72 0 12.72c0 2.25.59 4.47 1.71 6.42L0 24l5.05-1.67c1.86 1 4.02 1.53 6.17 1.53 7 0 12.72-5.72 12.72-12.72 0-2.93-1.36-5.68-3.67-7.6z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col" data-reveal="up" style="--d: 0.12s">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="acerca.html">Acerca de Nosotros</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col" data-reveal="up" style="--d: 0.24s">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li>Av. Siempre Viva 742, Ciudad</li>
+                        <li>Tel: (011) 1234-5678</li>
+                        <li>Email: info@lasantiago.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; <span data-year>2026</span> La Santiago - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

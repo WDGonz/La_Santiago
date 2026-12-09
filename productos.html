@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Menú de La Santiago: empanadas salteñas y tucumanas, humitas, tamales, locro, pizzas al molde y milanesas al plato.">
+    <meta name="theme-color" content="#15100d">
+    <title>Productos - La Santiago</title>
+    <link rel="icon" type="image/png" sizes="48x48" href="Imagenes/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="js/hero3d.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <a class="quick-order" href="tel:+541112345678" aria-label="Llamar para hacer un pedido">☎ Pedir ahora</a>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html" aria-label="Ir a la página principal — La Santiago">
+                    <span class="logo-emblem" aria-hidden="true">
+                        <span class="logo-emblem-crop">
+                            <img src="Imagenes/logo-cabecera.png" alt="" width="192" height="192">
+                        </span>
+                    </span>
+                    <span class="logo-wordmark">
+                        <span class="logo-name">La Santiago</span>
+                        <span class="logo-tagline">Sabores del Norte Argentino</span>
+                    </span>
+                </a>
+            </div>
+            <button class="mobile-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="main-nav" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html" class="active" aria-current="page">Productos</a></li>
+                    <li><a href="acerca.html">Acerca de</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Productos (3D) -->
+    <section class="hero hero-page hero-productos">
+        <div class="hero-bg" data-parallax="0.3" aria-hidden="true"></div>
+        <canvas class="hero-canvas" data-scene="embers" data-bg="Imagenes/hero-productos.jpg" data-depth="Imagenes/hero-productos-depth.png" data-mood="page" aria-hidden="true"></canvas>
+        <div class="hero-content">
+            <span class="hero-eyebrow">Carta completa</span>
+            <h1 data-split>Nuestro <span class="text-shimmer">Menú</span></h1>
+            <p class="hero-anim" style="--delay: 0.8s">Descubre toda nuestra variedad gastronómica, desde los sabores tradicionales del norte hasta nuestras especialidades.</p>
+        </div>
+    </section>
+
+    <main id="contenido">
+        <section class="productos">
+            <div class="container">
+                <div class="categorias" role="group" aria-label="Filtrar por categoría">
+                    <span class="categorias-indicator" aria-hidden="true"></span>
+                    <button class="categoria-btn active" type="button" data-categoria="todos" aria-pressed="true">Todos</button>
+                    <button class="categoria-btn" type="button" data-categoria="regional" aria-pressed="false">Regional Norteño</button>
+                    <button class="categoria-btn" type="button" data-categoria="pizzas" aria-pressed="false">Pizzas</button>
+                    <button class="categoria-btn" type="button" data-categoria="milanesas" aria-pressed="false">Milanesas</button>
+                </div>
+                <p class="sr-only" aria-live="polite" data-category-status>Mostrando todas las categorías</p>
+
+                <!-- Cocina Regional Norteña -->
+                <div id="regional" class="categoria-productos">
+                    <h2 class="categoria-titulo" data-reveal="up">Cocina Regional Norteña</h2>
+                    <p class="categoria-sub" data-reveal="up">Empanadas de Salta y Tucumán, humitas, tamales y locro.</p>
+                    <div class="productos-grid">
+                        <div class="reveal-wrap" data-reveal="flip" style="--d: 0.0s">
+                            <article class="producto-card tilt-card" data-tilt="10" data-categoria="regional">
+                                <span class="glare" aria-hidden="true"></span>
+                                <div class="media">
+                                    <img src="Imagenes/empanadas-saltenas.jpg" alt="Empanadas salteñas doradas, una abierta con carne y cubitos de papa" width="960" height="640" loading="lazy" decoding="async" data-fade>
+                                </div>
+                                <div class="producto-precio"><small>Consultar precio</small></div>
+                                <div class="producto-content pop">
+                                    <h3>Empanadas salteñas</h3>
+                                    <p>De estilo salteño, con carne cortada a cuchillo y papa en cubitos.</p>
+                                    <span class="producto-tag">Salta</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="reveal-wrap" data-reveal="flip" style="--d: 0.08s">
+                            <article class="producto-card tilt-card" data-tilt="10" data-categoria="regional">
+                                <span class="glare" aria-hidden="true"></span>
+                                <div class="media">
+                                    <img src="Imagenes/empanadas-tucumanas.jpg" alt="Empanadas tucumanas en un plato azul, con el relleno de carne y huevo a la vista" width="960" height="640" loading="lazy" decoding="async" data-fade>
+                                </div>
+                                <div class="producto-precio">$250<small> c/u</small></div>
+                                <div class="producto-content pop">
+                                    <h3>Empanadas tucumanas</h3>
+                                    <p>Relleno jugoso de carne cortada a cuchillo, huevo y condimentos.</p>
+                                    <span class="producto-tag">Tucumán</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="reveal-wrap" data-reveal="flip" style="--d: 0.1s">
+                            <article class="producto-card tilt-card" data-tilt="10" data-categoria="regional">
+                                <span class="glare" aria-hidden="true"></span>
+                                <div class="media">
+                                    <img src="Imagenes/humitas-en-chala.jpg" alt="Humitas envueltas en chala, una abierta con el relleno de choclo a la vista" width="960" height="640" loading="lazy" decoding="async" data-fade>
+                                </div>
+                                <div class="producto-precio">$350</div>
+                                <div class="producto-content pop">
+                                    <h3>Humitas en chala</h3>
+                                    <p>Preparadas con choclo fresco, cebolla, especias y envueltas en chala.</p>
+                                    <span class="producto-tag">Regional</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="reveal-wrap" data-reveal="flip" style="--d: 0.2s">
+                            <article class="producto-card tilt-card" data-tilt="10" data-categoria="regional">
+                                <span class="glare" aria-hidden="true"></span>
+                                <div class="media">
+                                    <img src="Imagenes/humita-al-plato.jpg" alt="Humita cremosa de choclo servida en un cuenco con albahaca" width="960" height="640" loading="lazy" decoding="async" data-fade>
+                                </div>
+                                <div class="producto-precio"><small>Consultar precio</small></div>
+                                <div class="producto-content pop">
+                                    <h3>Humita al plato</h3>
+                                    <p>Humita cremosa de choclo fresco y cebolla, cocida a la olla y servida al plato.</p>
+                                    <span class="producto-tag">Regional</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="reveal-wrap" data-reveal="flip" style="--d: 0.2s">
+                            <article class="producto-card tilt-card" data-tilt="10" data-categoria="regional">
+                                <span class="glare" aria-hidden="true"></span>
+                                <div class="media">
+                                    <img src="Imagenes/tamales-nortenos.jpg" alt="Tamales norteños envueltos en chala y uno abierto con relleno de carne" width="960" height="640" loading="lazy" decoding="async" data-fade>
+                                </div>
+                                <div class="producto-precio">$380</div>
+                                <div class="producto-content pop">
+                                    <h3>Tamales</h3>
+                                    <p>Masa de maíz rellena con carne, pasas de uva y aceitunas, envueltos en chala.</p>
+                                    <span class="producto-tag">Regional</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="reveal-wrap" data-reveal="flip" style="--d: 0.3s">
+                            <article class="producto-card tilt-card" data-tilt="10" data-categoria="regional">
+                                <span class="glare" aria-hidden="true"></span>
+                                <div class="media">
+                                    <img src="Imagenes/locro-criollo.jpg" alt="Locro con maíz blanco, porotos y carne en un cuenco oscuro" width="960" height="640" loading="lazy" decoding="async" data-fade>
+                                </div>
+                                <div class="producto-precio">$450</div>
+                                <div class="producto-content pop">
+                                    <h3>Locro</h3>
+                                    <p>Guiso tradicional a base de maíz, porotos, zapallo y carnes.</p>
+                                    <span class="producto-tag">Regional</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizzas al Molde -->
+                <div id="pizzas" class="categoria-productos">
+                    <h2 class="categoria-titulo" data-reveal="up">Pizzas al Molde</h2>
+                    <p class="categoria-sub" data-reveal="up">Masa alta, borde crocante y mucha muzzarella.</p>
+                    <div class="productos-grid">
+                        <div class="reveal-wrap" data-reveal="flip" style="--d: 0.0s">
+                            <article class="producto-card tilt-card" data-tilt="10" data-categoria="pizzas">
+                                <span class="glare" aria-hidden="true"></span>
+                                <div class="media">
+                                    <img src="Imagenes/pizza-muzzarella.jpg" alt="Pizza de muzzarella al molde con salsa de tomate y orégano" width="960" height="640" loading="lazy" decoding="async" data-fade>
+                                </div>
+                                <div class="producto-precio">$1200</div>
+                                <div class="producto-content pop">
+                                    <h3>Pizza Muzzarella</h3>
+                                    <p>Salsa de tomate casera, muzzarella de primera calidad y orégano.</p>
+                                    <span class="producto-tag">Al molde</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="reveal-wrap" data-reveal="flip" style="--d: 0.1s">
+                            <article class="producto-card tilt-card" data-tilt="10" data-categoria="pizzas">
+                                <span class="glare" aria-hidden="true"></span>
+                                <div class="media">
+                                    <img src="Imagenes/pizza-especial.jpg" alt="Pizza especial al molde con muzzarella, jamón, morrones y aceitunas verdes" width="960" height="640" loading="lazy" decoding="async" data-fade>
+                                </div>
+                                <div class="producto-precio">$1500</div>
+                                <div class="producto-content pop">
+                                    <h3>Pizza Especial</h3>
+                                    <p>Muzzarella, jamón, morrones asados y aceitunas verdes.</p>
+                                    <span class="producto-tag">Al molde</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="reveal-wrap" data-reveal="flip" style="--d: 0.2s">
+                            <article class="producto-card tilt-card" data-tilt="10" data-categoria="pizzas">
+                                <span class="glare" aria-hidden="true"></span>
+                                <div class="media">
+                                    <img src="Imagenes/pizza-fugazzeta.jpg" alt="Pizza fugazzeta al molde con muzzarella y cebolla dorada" width="960" height="640" loading="lazy" decoding="async" data-fade>
+                                </div>
+                                <div class="producto-precio">$1400</div>
+                                <div class="producto-content pop">
+                                    <h3>Pizza Fugazzetta</h3>
+                                    <p>Doble muzzarella y abundante cebolla caramelizada.</p>
+                                    <span class="producto-tag">Al molde</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="reveal-wrap" data-reveal="flip" style="--d: 0.3s">
+                            <article class="producto-card tilt-card" data-tilt="10" data-categoria="pizzas">
+                                <span class="glare" aria-hidden="true"></span>
+                                <div class="media">
+                                    <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Pizza con rodajas de calabresa" loading="lazy" decoding="async" data-fade>
+                                </div>
+                                <div class="producto-precio">$1600</div>
+                                <div class="producto-content pop">
+                                    <h3>Pizza Calabresa</h3>
+                                    <p>Muzzarella, longaniza calabresa y aceitunas negras.</p>
+                                    <span class="producto-tag">Al molde</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Milanesas al Plato -->
+                <div id="milanesas" class="categoria-productos">
+                    <h2 class="categoria-titulo" data-reveal="up">Milanesas al Plato</h2>
+                    <p class="categoria-sub" data-reveal="up">Doradas, crocantes y con la guarnición que elijas.</p>
+                    <div class="productos-grid">
+                        <div class="reveal-wrap" data-reveal="flip" style="--d: 0.0s">
+                            <article class="producto-card tilt-card" data-tilt="10" data-categoria="milanesas">
+                                <span class="glare" aria-hidden="true"></span>
+                                <div class="media">
+                                    <img src="Imagenes/milanesa-napolitana-con-papas.jpg" alt="Milanesa napolitana con muzzarella gratinada y una porción de papas fritas" width="960" height="640" loading="lazy" decoding="async" data-fade>
+                                </div>
+                                <div class="producto-precio">$1800</div>
+                                <div class="producto-content pop">
+                                    <h3>Milanesa Napolitana</h3>
+                                    <p>Milanesa de ternera cubierta con salsa de tomate, jamón y muzzarella gratinada.</p>
+                                    <span class="producto-tag">Clásico</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="reveal-wrap" data-reveal="flip" style="--d: 0.1s">
+                            <article class="producto-card tilt-card" data-tilt="10" data-categoria="milanesas">
+                                <span class="glare" aria-hidden="true"></span>
+                                <div class="media">
+                                    <img src="https://images.unsplash.com/photo-1560611588-163f295eb145?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Milanesa de pollo con salsa cremosa" loading="lazy" decoding="async" data-fade>
+                                </div>
+                                <div class="producto-precio">$1900</div>
+                                <div class="producto-content pop">
+                                    <h3>Milanesa a la Suiza</h3>
+                                    <p>Milanesa de pollo con crema de champiñones y papas noisette.</p>
+                                    <span class="producto-tag">Clásico</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="reveal-wrap" data-reveal="flip" style="--d: 0.2s">
+                            <article class="producto-card tilt-card" data-tilt="10" data-categoria="milanesas">
+                                <span class="glare" aria-hidden="true"></span>
+                                <div class="media">
+                                    <img src="Imagenes/milanesa-completa.jpg" alt="Milanesa completa con papas fritas y huevo frito" width="960" height="640" loading="lazy" decoding="async" data-fade>
+                                </div>
+                                <div class="producto-precio">$2000</div>
+                                <div class="producto-content pop">
+                                    <h3>Milanesa Completa</h3>
+                                    <p>Milanesa de ternera acompañada con papas fritas, huevo frito y ensalada.</p>
+                                    <span class="producto-tag">Clásico</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="reveal-wrap" data-reveal="flip" style="--d: 0.3s">
+                            <article class="producto-card tilt-card" data-tilt="10" data-categoria="milanesas">
+                                <span class="glare" aria-hidden="true"></span>
+                                <div class="media">
+                                    <img src="Imagenes/milanesa-con-pure.jpg" alt="Milanesa dorada acompañada de puré de papas" width="960" height="640" loading="lazy" decoding="async" data-fade>
+                                </div>
+                                <div class="producto-precio">$1700</div>
+                                <div class="producto-content pop">
+                                    <h3>Milanesa con Puré</h3>
+                                    <p>Milanesa de ternera acompañada con puré de papas casero.</p>
+                                    <span class="producto-tag">Clásico</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col" data-reveal="up" style="--d: 0.00s">
+                    <h3>La Santiago</h3>
+                    <p>Sabores auténticos del norte argentino en el corazón de la ciudad.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook (próximamente)">
+                            <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24">
+                                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 5 3.66 9.13 8.44 9.88v-6.99h-2.54v-2.89h2.54V9.41c0-2.51 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 17 22 12z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram (próximamente)">
+                            <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24">
+                                <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 2c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3h10zm-5 3.5c-2.48 0-4.5 2.02-4.5 4.5s2.02 4.5 4.5 4.5 4.5-2.02 4.5-4.5S13.48 7.5 11 7.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5S9.62 9.5 11 9.5s2.5 1.12 2.5 2.5S12.38 14.5 11 14.5zm4.5-7.75c-.83 0-1.5.67-1.5 1.5S14.67 9.75 15.5 9.75 17 9.08 17 8.25 16.33 6.75 15.5 6.75z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="WhatsApp (próximamente)">
+                            <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24">
+                                <path d="M16.472 11.37c-.297-.149-1.758-.867-2.03-.967-.273-.099-.472-.148-.672.149-.198.297-.768.967-.942 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.372-.025-.52-.075-.148-.672-1.611-.92-2.207-.242-.579-.487-.5-.672-.51-.173-.007-.372-.009-.571-.009s-.52.074-.79.372c-.27.297-1.033 1.006-1.033 2.449s1.057 2.839 1.205 3.037c.149.198 2.087 3.2 5.055 4.487.707.305 1.257.487 1.687.623.71.227 1.357.195 1.868.118.571-.085 1.758-.719 2.006-1.414.248-.695.248-1.29.173-1.414-.075-.124-.273-.198-.57-.347z"/>
+                                <path d="M20.52 3.48C18.4 1.36 15.65 0 12.72 0 5.72 0 0 5.72 0 12.72c0 2.25.59 4.47 1.71 6.42L0 24l5.05-1.67c1.86 1 4.02 1.53 6.17 1.53 7 0 12.72-5.72 12.72-12.72 0-2.93-1.36-5.68-3.67-7.6z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col" data-reveal="up" style="--d: 0.12s">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="acerca.html">Acerca de Nosotros</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col" data-reveal="up" style="--d: 0.24s">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li>Av. Siempre Viva 742, Ciudad</li>
+                        <li>Tel: (011) 1234-5678</li>
+                        <li>Email: info@lasantiago.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; <span data-year>2026</span> La Santiago - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
