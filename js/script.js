@@ -285,6 +285,8 @@ document.addEventListener("DOMContentLoaded", () => {
         dotsWrap.setAttribute("role", "tablist");
         dotsWrap.setAttribute("aria-label", "Diapositivas del carrusel");
 
+        let restartAutoplay = () => {};
+
         const dots = slides.map((slide, idx) => {
             const dot = document.createElement("button");
             dot.type = "button";
@@ -295,6 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     left: slide.offsetLeft - track.offsetLeft,
                     behavior: reduceMotion ? "auto" : "smooth",
                 });
+                restartAutoplay();
             });
             dotsWrap.appendChild(dot);
             return dot;
@@ -362,10 +365,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         prevBtn.addEventListener("click", () => {
             track.scrollBy({ left: -getStep(), behavior: reduceMotion ? "auto" : "smooth" });
+            restartAutoplay();
         });
 
         nextBtn.addEventListener("click", () => {
             track.scrollBy({ left: getStep(), behavior: reduceMotion ? "auto" : "smooth" });
+            restartAutoplay();
         });
 
         // Arrastre con el mouse en escritorio
@@ -391,14 +396,61 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!isDragging) return;
             isDragging = false;
             track.classList.remove("is-dragging");
+            restartAutoplay();
         };
 
         window.addEventListener("pointerup", stopDrag);
         window.addEventListener("pointercancel", stopDrag);
 
+        // Reproducción automática con pausa al interactuar
+        let isPaused = false;
+        let autoplayId = null;
+
+        const advanceSlide = () => {
+            if (reduceMotion || isPaused || isDragging || document.hidden) return;
+            const parentSection = carousel.closest(".categoria-productos");
+            if (parentSection && parentSection.hidden) return;
+
+            const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+            if (maxScroll <= 4) return;
+
+            if (track.scrollLeft >= maxScroll - 4) {
+                track.scrollTo({ left: 0, behavior: "smooth" });
+            } else {
+                track.scrollBy({ left: getStep(), behavior: "smooth" });
+            }
+        };
+
+        const startAutoplay = () => {
+            if (reduceMotion || autoplayId !== null) return;
+            autoplayId = window.setInterval(advanceSlide, 4000);
+        };
+
+        const stopAutoplay = () => {
+            if (autoplayId === null) return;
+            window.clearInterval(autoplayId);
+            autoplayId = null;
+        };
+
+        restartAutoplay = () => {
+            stopAutoplay();
+            startAutoplay();
+        };
+
+        carousel.addEventListener("mouseenter", () => { isPaused = true; });
+        carousel.addEventListener("mouseleave", () => { isPaused = false; });
+        carousel.addEventListener("focusin", () => { isPaused = true; });
+        carousel.addEventListener("focusout", () => { isPaused = false; });
+        carousel.addEventListener("touchstart", () => { isPaused = true; }, { passive: true });
+        carousel.addEventListener("touchend", () => {
+            isPaused = false;
+            restartAutoplay();
+        }, { passive: true });
+
         track.addEventListener("scroll", updateCarousel, { passive: true });
         window.addEventListener("resize", updateCarousel);
         updateCarousel();
+        startAutoplay();
         carousels.push(updateCarousel);
     });
 
