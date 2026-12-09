@@ -267,6 +267,39 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     });
 
+    /* ---------- Carrusel de productos ---------- */
+    document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+        const track = carousel.querySelector(".productos-grid");
+        const prevBtn = carousel.querySelector(".carousel-btn--prev");
+        const nextBtn = carousel.querySelector(".carousel-btn--next");
+        if (!track || !prevBtn || !nextBtn) return;
+
+        const getStep = () => {
+            const firstCard = track.querySelector(".reveal-wrap");
+            if (!firstCard) return track.clientWidth * 0.8;
+            const gap = parseFloat(getComputedStyle(track).gap) || 0;
+            return firstCard.getBoundingClientRect().width + gap;
+        };
+
+        const updateButtons = () => {
+            const maxScroll = track.scrollWidth - track.clientWidth;
+            prevBtn.disabled = track.scrollLeft <= 2;
+            nextBtn.disabled = track.scrollLeft >= maxScroll - 2;
+        };
+
+        prevBtn.addEventListener("click", () => {
+            track.scrollBy({ left: -getStep(), behavior: "smooth" });
+        });
+
+        nextBtn.addEventListener("click", () => {
+            track.scrollBy({ left: getStep(), behavior: "smooth" });
+        });
+
+        track.addEventListener("scroll", updateButtons, { passive: true });
+        window.addEventListener("resize", updateButtons);
+        updateButtons();
+    });
+
     /* ---------- Año del footer ---------- */
     document.querySelectorAll("[data-year]").forEach((el) => {
         el.textContent = new Date().getFullYear();

@@ -1330,6 +1330,100 @@ section {
     gap: 30px;
 }
 
+/* Carrusel de productos */
+.productos-carousel {
+    position: relative;
+}
+
+.productos-carousel .productos-grid {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 12px 4px 20px;
+}
+
+.productos-carousel .productos-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.productos-carousel .productos-grid > .reveal-wrap {
+    flex: 0 0 calc((100% - 60px) / 3);
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+.productos-carousel .producto-card {
+    height: 100%;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    background: var(--white);
+    color: var(--primary);
+    font-size: 1.15rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(43, 28, 15, 0.16);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.carousel-btn:hover:not(:disabled) {
+    background: var(--primary);
+    color: var(--white);
+    transform: translateY(-50%) scale(1.06);
+}
+
+.carousel-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.carousel-btn--prev {
+    left: -18px;
+}
+
+.carousel-btn--next {
+    right: -18px;
+}
+
+@media (max-width: 900px) {
+    .productos-carousel .productos-grid {
+        gap: 20px;
+    }
+
+    .productos-carousel .productos-grid > .reveal-wrap {
+        flex: 0 0 calc((100% - 20px) / 2);
+    }
+
+    .carousel-btn--prev {
+        left: 4px;
+    }
+
+    .carousel-btn--next {
+        right: 4px;
+    }
+}
+
+@media (max-width: 600px) {
+    .productos-carousel .productos-grid > .reveal-wrap {
+        flex: 0 0 85%;
+    }
+}
+
 .producto-card {
     display: flex;
     flex-direction: column;
