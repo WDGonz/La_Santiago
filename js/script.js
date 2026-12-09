@@ -268,36 +268,145 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     /* ---------- Carrusel de productos ---------- */
+    const carousels = [];
     document.querySelectorAll("[data-carousel]").forEach((carousel) => {
         const track = carousel.querySelector(".productos-grid");
         const prevBtn = carousel.querySelector(".carousel-btn--prev");
         const nextBtn = carousel.querySelector(".carousel-btn--next");
-        if (!track || !prevBtn || !nextBtn) return;
+        const slides = track ? Array.from(track.querySelectorAll(":scope > .reveal-wrap")) : [];
+        if (!track || !prevBtn || !nextBtn || !slides.length) return;
+
+        // Indicadores (puntos y barra de progreso)
+        const footer = document.createElement("div");
+        footer.className = "carousel-footer";
+
+        const dotsWrap = document.createElement("div");
+        dotsWrap.className = "carousel-dots";
+        dotsWrap.setAttribute("role", "tablist");
+        dotsWrap.setAttribute("aria-label", "Diapositivas del carrusel");
+
+        const dots = slides.map((slide, idx) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "carousel-dot";
+            dot.setAttribute("aria-label", `Ir al producto ${idx + 1}`);
+            dot.addEventListener("click", () => {
+                track.scrollTo({
+                    left: slide.offsetLeft - track.offsetLeft,
+                    behavior: reduceMotion ? "auto" : "smooth",
+                });
+            });
+            dotsWrap.appendChild(dot);
+            return dot;
+        });
+
+        const progress = document.createElement("div");
+        progress.className = "carousel-progress";
+        progress.setAttribute("aria-hidden", "true");
+        const progressBar = document.createElement("div");
+        progressBar.className = "carousel-progress-bar";
+        progress.appendChild(progressBar);
+
+        footer.append(dotsWrap, progress);
+        carousel.appendChild(footer);
 
         const getStep = () => {
-            const firstCard = track.querySelector(".reveal-wrap");
+            const firstCard = slides[0];
             if (!firstCard) return track.clientWidth * 0.8;
             const gap = parseFloat(getComputedStyle(track).gap) || 0;
             return firstCard.getBoundingClientRect().width + gap;
         };
 
-        const updateButtons = () => {
-            const maxScroll = track.scrollWidth - track.clientWidth;
-            prevBtn.disabled = track.scrollLeft <= 2;
-            nextBtn.disabled = track.scrollLeft >= maxScroll - 2;
+        const updateCarousel = () => {
+            const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+            const canPrev = track.scrollLeft > 4;
+            const canNext = track.scrollLeft < maxScroll - 4;
+
+            prevBtn.disabled = !canPrev;
+            nextBtn.disabled = !canNext;
+            carousel.dataset.canPrev = String(canPrev);
+            carousel.dataset.canNext = String(canNext);
+
+            // Progreso continuo (mínimo proporcional al ancho visible)
+            const minRatio = track.scrollWidth > 0 ? Math.min(1, track.clientWidth / track.scrollWidth) : 1;
+            const scrollRatio = maxScroll > 0 ? track.scrollLeft / maxScroll : 1;
+            const progressVal = minRatio + (1 - minRatio) * scrollRatio;
+            progressBar.style.setProperty("--progress", progressVal.toFixed(3));
+
+            // Punto activo y efecto de profundidad en tarjetas visibles
+            const trackRect = track.getBoundingClientRect();
+            let activeIdx = 0;
+            let bestDist = Infinity;
+
+            slides.forEach((slide, idx) => {
+                const rect = slide.getBoundingClientRect();
+                const dist = Math.abs(rect.left - trackRect.left);
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    activeIdx = idx;
+                }
+                const visibleLeft = Math.max(rect.left, trackRect.left);
+                const visibleRight = Math.min(rect.right, trackRect.right);
+                const visibleWidth = Math.max(0, visibleRight - visibleLeft);
+                const inView = rect.width > 0 && visibleWidth / rect.width >= 0.55;
+                slide.classList.toggle("is-in-view", inView);
+                slide.classList.toggle("is-dimmed", !inView);
+            });
+
+            dots.forEach((dot, idx) => {
+                const active = idx === activeIdx;
+                dot.classList.toggle("is-active", active);
+                dot.setAttribute("aria-current", active ? "true" : "false");
+            });
         };
 
         prevBtn.addEventListener("click", () => {
-            track.scrollBy({ left: -getStep(), behavior: "smooth" });
+            track.scrollBy({ left: -getStep(), behavior: reduceMotion ? "auto" : "smooth" });
         });
 
         nextBtn.addEventListener("click", () => {
-            track.scrollBy({ left: getStep(), behavior: "smooth" });
+            track.scrollBy({ left: getStep(), behavior: reduceMotion ? "auto" : "smooth" });
         });
 
-        track.addEventListener("scroll", updateButtons, { passive: true });
-        window.addEventListener("resize", updateButtons);
-        updateButtons();
+        // Arrastre con el mouse en escritorio
+        let isDragging = false;
+        let startX = 0;
+        let startScroll = 0;
+
+        track.addEventListener("pointerdown", (e) => {
+            if (e.pointerType !== "mouse" || e.button !== 0) return;
+            isDragging = true;
+            startX = e.clientX;
+            startScroll = track.scrollLeft;
+            track.classList.add("is-dragging");
+        });
+
+        window.addEventListener("pointermove", (e) => {
+            if (!isDragging) return;
+            const dx = e.clientX - startX;
+            track.scrollLeft = startScroll - dx;
+        });
+
+        const stopDrag = () => {
+            if (!isDragging) return;
+            isDragging = false;
+            track.classList.remove("is-dragging");
+        };
+
+        window.addEventListener("pointerup", stopDrag);
+        window.addEventListener("pointercancel", stopDrag);
+
+        track.addEventListener("scroll", updateCarousel, { passive: true });
+        window.addEventListener("resize", updateCarousel);
+        updateCarousel();
+        carousels.push(updateCarousel);
+    });
+
+    // Re-sincronizar carruseles al cambiar de categoría
+    categoryButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            requestAnimationFrame(() => carousels.forEach((fn) => fn()));
+        });
     });
 
     /* ---------- Año del footer ---------- */

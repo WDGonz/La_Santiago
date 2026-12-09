@@ -1335,6 +1335,34 @@ section {
     position: relative;
 }
 
+.productos-carousel::before,
+.productos-carousel::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 44px;
+    width: 56px;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s var(--ease-out);
+}
+
+.productos-carousel::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--cream) 0%, rgba(251, 246, 237, 0) 100%);
+}
+
+.productos-carousel::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--cream) 0%, rgba(251, 246, 237, 0) 100%);
+}
+
+.productos-carousel[data-can-prev="true"]::before,
+.productos-carousel[data-can-next="true"]::after {
+    opacity: 1;
+}
+
 .productos-carousel .productos-grid {
     display: flex;
     gap: 30px;
@@ -1343,7 +1371,15 @@ section {
     scroll-behavior: smooth;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    padding: 12px 4px 20px;
+    padding: 16px 6px 26px;
+    cursor: grab;
+}
+
+.productos-carousel .productos-grid.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    user-select: none;
 }
 
 .productos-carousel .productos-grid::-webkit-scrollbar {
@@ -1354,42 +1390,67 @@ section {
     flex: 0 0 calc((100% - 60px) / 3);
     min-width: 0;
     scroll-snap-align: start;
+    transition: transform 0.45s var(--ease-out), opacity 0.45s var(--ease-out);
+}
+
+.productos-carousel .productos-grid > .reveal-wrap.is-dimmed {
+    opacity: 0.68;
+    transform: scale(0.95);
+}
+
+.productos-carousel .productos-grid > .reveal-wrap.is-in-view {
+    opacity: 1;
+    transform: scale(1);
 }
 
 .productos-carousel .producto-card {
     height: 100%;
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+}
+
+.productos-carousel .producto-card:hover {
+    box-shadow: 0 22px 46px rgba(43, 28, 15, 0.2), 0 0 0 1px rgba(212, 175, 55, 0.55), 0 0 28px rgba(212, 175, 55, 0.18);
 }
 
 .carousel-btn {
     position: absolute;
-    top: 50%;
+    top: calc(50% - 18px);
     transform: translateY(-50%);
     z-index: 5;
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    border: 1px solid rgba(212, 175, 55, 0.45);
-    background: var(--white);
-    color: var(--primary);
-    font-size: 1.15rem;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--ink);
+    font-size: 1.1rem;
     line-height: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(43, 28, 15, 0.16);
-    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 10px 24px rgba(43, 28, 15, 0.16);
+    transition: transform 0.28s var(--ease-spring), background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
 }
 
 .carousel-btn:hover:not(:disabled) {
-    background: var(--primary);
+    background: linear-gradient(135deg, var(--terracota), var(--gold-deep));
     color: var(--white);
-    transform: translateY(-50%) scale(1.06);
+    border-color: transparent;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 14px 28px rgba(184, 64, 31, 0.32), 0 0 0 4px rgba(212, 175, 55, 0.22);
+}
+
+.carousel-btn:active:not(:disabled) {
+    transform: translateY(-50%) scale(0.96);
 }
 
 .carousel-btn:disabled {
-    opacity: 0.35;
-    cursor: default;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%) scale(0.85);
 }
 
 .carousel-btn--prev {
@@ -1400,7 +1461,66 @@ section {
     right: -18px;
 }
 
+.carousel-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.carousel-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(43, 36, 32, 0.22);
+    cursor: pointer;
+    transition: width 0.35s var(--ease-spring), background 0.3s ease, transform 0.2s ease;
+}
+
+.carousel-dot:hover {
+    background: rgba(212, 175, 55, 0.65);
+    transform: scale(1.15);
+}
+
+.carousel-dot.is-active {
+    width: 28px;
+    background: linear-gradient(90deg, var(--gold), var(--terracota));
+}
+
+.carousel-progress {
+    width: min(220px, 60%);
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(43, 36, 32, 0.1);
+    overflow: hidden;
+}
+
+.carousel-progress-bar {
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--gold), var(--terracota));
+    transform-origin: left center;
+    transform: scaleX(var(--progress, 0.33));
+    transition: transform 0.18s ease-out;
+}
+
 @media (max-width: 900px) {
+    .productos-carousel::before,
+    .productos-carousel::after {
+        width: 32px;
+    }
+
     .productos-carousel .productos-grid {
         gap: 20px;
     }
@@ -1421,6 +1541,15 @@ section {
 @media (max-width: 600px) {
     .productos-carousel .productos-grid > .reveal-wrap {
         flex: 0 0 85%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .productos-carousel .productos-grid > .reveal-wrap,
+    .carousel-btn,
+    .carousel-dot,
+    .carousel-progress-bar {
+        transition: none;
     }
 }
 
