@@ -336,8 +336,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const progressVal = minRatio + (1 - minRatio) * scrollRatio;
             progressBar.style.setProperty("--progress", progressVal.toFixed(3));
 
-            // Punto activo y efecto de profundidad en tarjetas visibles
+            // Punto activo y efecto coverflow 3D
             const trackRect = track.getBoundingClientRect();
+            const trackCenter = trackRect.left + trackRect.width / 2;
+            const step = getStep() || 1;
             let activeIdx = 0;
             let bestDist = Infinity;
 
@@ -348,12 +350,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     bestDist = dist;
                     activeIdx = idx;
                 }
-                const visibleLeft = Math.max(rect.left, trackRect.left);
-                const visibleRight = Math.min(rect.right, trackRect.right);
-                const visibleWidth = Math.max(0, visibleRight - visibleLeft);
-                const inView = rect.width > 0 && visibleWidth / rect.width >= 0.55;
-                slide.classList.toggle("is-in-view", inView);
-                slide.classList.toggle("is-dimmed", !inView);
+                const pos = Math.max(-1.6, Math.min(1.6, (rect.left + rect.width / 2 - trackCenter) / step));
+                slide.style.setProperty("--p", pos.toFixed(3));
+                slide.style.setProperty("--ap", Math.abs(pos).toFixed(3));
             });
 
             dots.forEach((dot, idx) => {
@@ -447,7 +446,22 @@ document.addEventListener("DOMContentLoaded", () => {
             restartAutoplay();
         }, { passive: true });
 
-        track.addEventListener("scroll", updateCarousel, { passive: true });
+        let scrollFrame = null;
+        let movingTimer = null;
+        track.addEventListener(
+            "scroll",
+            () => {
+                track.classList.add("is-moving");
+                clearTimeout(movingTimer);
+                movingTimer = setTimeout(() => track.classList.remove("is-moving"), 140);
+                if (scrollFrame) return;
+                scrollFrame = requestAnimationFrame(() => {
+                    scrollFrame = null;
+                    updateCarousel();
+                });
+            },
+            { passive: true }
+        );
         window.addEventListener("resize", updateCarousel);
         updateCarousel();
         startAutoplay();

@@ -1390,17 +1390,36 @@ section {
     flex: 0 0 calc((100% - 60px) / 3);
     min-width: 0;
     scroll-snap-align: start;
-    transition: transform 0.45s var(--ease-out), opacity 0.45s var(--ease-out);
+    transition: transform 0.45s var(--ease-out), opacity 0.45s var(--ease-out), filter 0.45s var(--ease-out);
 }
 
-.productos-carousel .productos-grid > .reveal-wrap.is-dimmed {
-    opacity: 0.68;
-    transform: scale(0.95);
+/* Efecto coverflow 3D: --p es la distancia (con signo) al centro del carrusel,
+   medida en tarjetas; --ap es su valor absoluto. Los calcula script.js. */
+.productos-carousel .productos-grid > .reveal-wrap.is-visible {
+    --p: 0;
+    --ap: 0;
+    transform-origin: center center;
+    transform:
+        perspective(1300px)
+        translateX(calc(var(--p) * -18px))
+        translateZ(calc(var(--ap) * -120px))
+        rotateY(calc(var(--p) * -26deg));
+    opacity: calc(1 - var(--ap) * 0.3);
+    filter: saturate(calc(1 - var(--ap) * 0.25)) brightness(calc(1 - var(--ap) * 0.06));
 }
 
-.productos-carousel .productos-grid > .reveal-wrap.is-in-view {
-    opacity: 1;
-    transform: scale(1);
+/* Mientras se desplaza, la transición es casi inmediata para que el giro siga al dedo/mouse */
+.productos-carousel .productos-grid.is-moving > .reveal-wrap.is-visible {
+    transition-duration: 0.12s;
+}
+
+/* Al pasar el mouse, la tarjeta gira hacia el frente */
+@media (hover: hover) and (pointer: fine) {
+    .productos-carousel .productos-grid:not(.is-dragging) > .reveal-wrap.is-visible:hover {
+        transform: perspective(1300px) translateZ(0) rotateY(0deg);
+        opacity: 1;
+        filter: none;
+    }
 }
 
 .productos-carousel .producto-card {
@@ -1545,6 +1564,12 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .productos-carousel .productos-grid > .reveal-wrap.is-visible {
+        transform: none;
+        opacity: 1;
+        filter: none;
+    }
+
     .productos-carousel .productos-grid > .reveal-wrap,
     .carousel-btn,
     .carousel-dot,
