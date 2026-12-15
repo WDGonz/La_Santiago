@@ -757,6 +757,15 @@ nav ul li a.active {
 /* ==========================================================
    Cinta animada
    ========================================================== */
+/* Contenedor que recorta el desborde lateral de la cinta inclinada */
+.marquee-wrap {
+    position: relative;
+    z-index: 5;
+    margin: -14px 0 0;
+    overflow-x: clip;
+    overflow-y: visible;
+}
+
 .marquee {
     position: relative;
     overflow: hidden;
@@ -764,8 +773,6 @@ nav ul li a.active {
     background: linear-gradient(90deg, var(--wine), var(--terracota), var(--wine));
     color: var(--gold-light);
     transform: rotate(-1.2deg) scale(1.02);
-    margin: -14px 0 0;
-    z-index: 5;
     box-shadow: 0 14px 30px rgba(107, 15, 15, 0.3);
 }
 
@@ -1191,6 +1198,40 @@ section {
     color: var(--text);
 }
 
+.horarios {
+    list-style: none;
+    max-width: 290px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.horarios li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(168, 134, 31, 0.35);
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.45;
+}
+
+.horarios li:first-child {
+    padding-top: 0;
+}
+
+.horarios li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.horarios span {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
 .info-card .btn {
     margin-top: 10px;
 }
@@ -1335,32 +1376,30 @@ section {
     position: relative;
 }
 
-.productos-carousel::before,
-.productos-carousel::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 44px;
-    width: 56px;
-    z-index: 3;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s var(--ease-out);
+/* Bordes que se desvanecen: máscara sobre la pista (funciona sobre cualquier fondo) */
+@property --fade-l {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
 }
 
-.productos-carousel::before {
-    left: 0;
-    background: linear-gradient(90deg, var(--cream) 0%, rgba(251, 246, 237, 0) 100%);
+@property --fade-r {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
 }
 
-.productos-carousel::after {
-    right: 0;
-    background: linear-gradient(270deg, var(--cream) 0%, rgba(251, 246, 237, 0) 100%);
+.productos-carousel {
+    --fade-size: 56px;
+    transition: --fade-l 0.3s var(--ease-out), --fade-r 0.3s var(--ease-out);
 }
 
-.productos-carousel[data-can-prev="true"]::before,
-.productos-carousel[data-can-next="true"]::after {
-    opacity: 1;
+.productos-carousel[data-can-prev="true"] {
+    --fade-l: var(--fade-size);
+}
+
+.productos-carousel[data-can-next="true"] {
+    --fade-r: var(--fade-size);
 }
 
 .productos-carousel .productos-grid {
@@ -1373,6 +1412,8 @@ section {
     -ms-overflow-style: none;
     padding: 16px 6px 26px;
     cursor: grab;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
 }
 
 .productos-carousel .productos-grid.is-dragging {
@@ -1535,9 +1576,8 @@ section {
 }
 
 @media (max-width: 900px) {
-    .productos-carousel::before,
-    .productos-carousel::after {
-        width: 32px;
+    .productos-carousel {
+        --fade-size: 32px;
     }
 
     .productos-carousel .productos-grid {
@@ -1560,6 +1600,13 @@ section {
 @media (max-width: 600px) {
     .productos-carousel .productos-grid > .reveal-wrap {
         flex: 0 0 85%;
+    }
+}
+
+/* En pantallas táctiles se desliza con el dedo: las flechas solo tapaban las tarjetas */
+@media (hover: none) and (pointer: coarse) {
+    .carousel-btn {
+        display: none;
     }
 }
 
