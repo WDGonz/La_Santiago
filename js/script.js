@@ -5,6 +5,51 @@ document.addEventListener("DOMContentLoaded", () => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+    /* ---------- Modo oscuro ---------- */
+    const root = document.documentElement;
+    const themeToggle = document.querySelector(".theme-toggle");
+    const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const getSavedTheme = () => {
+        try {
+            return localStorage.getItem("ls-theme");
+        } catch (error) {
+            return null;
+        }
+    };
+
+    const applyTheme = (theme) => {
+        root.dataset.theme = theme;
+        if (!themeToggle) return;
+        const isDark = theme === "dark";
+        const label = isDark ? "Activar modo claro" : "Activar modo oscuro";
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute("aria-label", label);
+        themeToggle.title = label;
+    };
+
+    applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
+
+    let themeTimer = null;
+    themeToggle?.addEventListener("click", () => {
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        if (!reduceMotion) {
+            root.classList.add("theme-transition");
+            clearTimeout(themeTimer);
+            themeTimer = setTimeout(() => root.classList.remove("theme-transition"), 450);
+        }
+        applyTheme(next);
+        try {
+            localStorage.setItem("ls-theme", next);
+        } catch (error) {
+            /* sin almacenamiento: el cambio dura hasta recargar */
+        }
+    });
+
+    // Si la persona nunca eligió, seguir el tema del sistema
+    darkQuery.addEventListener?.("change", (event) => {
+        if (!getSavedTheme()) applyTheme(event.matches ? "dark" : "light");
+    });
+
     const quickOrder = document.querySelector(".quick-order");
     if (quickOrder) {
         const updateQuickOrder = () => quickOrder.classList.toggle("is-visible", window.scrollY > 280);
